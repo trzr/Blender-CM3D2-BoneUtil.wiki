@@ -1,0 +1,120 @@
+* [BoneData取り込み](./Import%20To%20BoneData)  
+* [揺れボーンタイプ 一括変更](./Change%20BoneType)  
+* [シェイプキー値反映](./BlendsetImporter)  
+
+---
+
+# ◆シェイプキー値反映機能  
+
+blendsetを元にシェイプキー値を一括で変更できます。  
+顔モデルのmenuファイルから表情設定（blendset）を取り込んで、シェイプキーへ反映する機能です。  
+<!--主にmenuEditor2で編集可能なテキストフォーマットを想定しています。-->
+
+#### ○ 画面説明  
+ 本機能は、MESHオブジェクトの「データ」タブで利用可能できます。
+
+　　**画面説明 ）**  
+　　　　![画面説明](http://i.imgur.com/IYOJidh.png)  
+
+| ボタン        | 説明  |
+|---------------|-------|
+| 一括コピー    | カスタムプロパティのblendset情報をクリップボードへ一括コピー |
+| 一括貼付け    | クリップボード（blendsetのテキスト)からカスタムプロパティへ貼付け |
+| 値コピー      | シェイプキー値からクリップボードへコピー |
+| 値貼付け      | クリップボードからシェイプキー値 へ貼付け |
+| 反映          | 選択されたblendsetをシェイプキー値 へ反映(データはカスタムプロパティから参照) |
+| 上書き        | 現在のシェイプキー値をカスタムプロパティ値のblendsetへ上書き |
+
+### ◇利用手順イメージ
+ 1. [menuからblendsetリストの取り込み](./BlendsetImporter#-menu%E3%81%8B%E3%82%89blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E5%8F%96%E3%82%8A%E8%BE%BC%E3%81%BF)  
+ 2. [blendsetの選択⇒反映](./BlendsetImporter#-blendset%E3%81%AE%E9%81%B8%E6%8A%9E%E5%8F%8D%E6%98%A0)  
+ 3. [シェイプキー値の変更からblendsetの上書き](./BlendsetImporter#-%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%8B%E3%82%89blendset%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D)  
+ 4. [blendsetリストをクリップボードへコピーし、menuへ](./BlendsetImporter#-blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%82%92%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%B8%E3%82%B3%E3%83%94%E3%83%BC%E3%81%97menu%E3%81%B8)  
+
+
+ * [クリップボードからシェイプキー値を設定](./BlendsetImporter#-%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%8B%E3%82%89%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A)
+
+---
+### □ menuからblendsetリストの取り込み  
+
+まず、Blenderのカスタムプロパティに顔の表情設定で使用されるblendsetを取り込みます。  
+さいでんかさん作のツール[menu Editor2](http://ux.getuploader.com/saidenka_cm3d2/)でmenuファイルの編集フォーマット（テキスト）を直接取り込むことができます。  
+
+　　**menuEdotor2 画面例 ）**
+　![menuEditor2画面](http://i.imgur.com/YWJIbwu.png)  
+
+画面右側のテキストから、表情を表す情報であるblendsetをコピーして、blenderに取り込みます。  
+ ※ blendset以外のテキストを含んでも無視しますので、全体をコピーしてもOKです。
+
+　　**取り込み画面例 ）**  
+　　　![取り込み画面](http://i.imgur.com/7jIbkcY.png)  
+
+blenderへの取り込みは、menuEditor2でblendsetをクリップボードへコピーした後、  
+上記画面の「一括貼付け」で行う事ができます。  
+
+※ 取り込んだデータは、「データ」の「カスタムプロパティ」として格納しています。
+
+
+---
+### □ blendsetの選択⇒反映  
+
+取り込まれたblendsetは、blendsetリストとして一覧に表示されます。  
+　　**blendsetの選択画面例 ）**  
+　　　　![選択例](http://i.imgur.com/xgxnPSl.png)  
+
+一覧からblendsetを選択した後、「反映」ボタンを押下することで  
+選択されたblendsetの値をシェイプキーの値へ反映することができます。
+
+---
+### □ シェイプキー値の変更からblendsetの上書き  
+変更したシェイプキーの値をblendsetへ変更する手順です。
+　　**blendsetの上書き画面例 ）**  
+　　　　![上書き](http://i.imgur.com/Bod0IEV.png)  
+
+シェイプキーの各値を変更した状態で、Blendsetリストで変更対象のblendsetを選択し、  
+「上書き」ボタンを押下することで、カスタムプロパティの値を上書きできます。
+
+---
+### □ blendsetリストをクリップボードへコピーし、menuへ  
+現在のblendset情報をクリップボードへコピーし、menuへ上書きする手順です。  
+　　**blendsetの上書き画面例 ）**  
+　　　　![一括コピー](http://i.imgur.com/URnwp0N.png)  
+
+blendsetリストを更新した後、「一括コピー」によりクリップボードへblendsetリストをコピーできます。  
+コピーされた情報はテキスト形式で、menuEditor2のblendset部分に貼付けできます。  
+　※ **blendset以外のテキストは保持していないので、blendsetの箇所のみを上書きしてください** 
+
+
+---
+### □ クリップボードからシェイプキー値を設定  
+カスタムプロパティを変更せずに、現在のシェイプキーの値をクリップボードにコピー、  
+あるいはクリップボードからシェイプキー値を変更できる機能も提供しています。  
+
+**値コピー 画面 ）**  
+　　　　![mgur](http://i.imgur.com/Y4CmjaF.png)  
+
+上記画面の「値コピー」により、現在シェイプキーに設定された値をクリップボードにコピーします。  
+コピーされるテキストは、例えば以下のようなフォーマットであり、menuファイルのblendsetに直接貼付けできる形式です。  
+　※ ただし、blendset、blendset名は含まれません。
+
+~~~
+	eyeclose
+	20
+	eyeclose3
+	15
+	mayuha
+	44
+	mayuw
+	52
+	moutha
+	42
+	mouthdw
+	69
+	tangopen
+	42
+~~~
+
+
+
+## ■ 制限事項・留意点
+* T.B.D.

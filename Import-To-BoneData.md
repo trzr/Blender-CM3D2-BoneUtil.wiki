@@ -4,8 +4,7 @@
 
 ---
 
-◆BoneData取り込み
----
+# ◆BoneData取り込み
 
   ArmatureかMeshのカスタムプロパティへBoneDataを取り込む事ができます。  
 　どちらを選択するかは、Converterのエクスポート時にどちらの値を使用するかによります。

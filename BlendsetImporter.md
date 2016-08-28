@@ -1,6 +1,6 @@
-* [BoneData取り込み](./Import%20To%20BoneData)  
-* [揺れボーンタイプ 一括変更](./Change%20BoneType)  
-* [シェイプキー値反映](./BlendsetImporter)  
+- [BoneData取り込み](./Import%20To%20BoneData)  
+- [揺れボーンタイプ 一括変更](./Change%20BoneType)  
+- [シェイプキー値反映](./BlendsetImporter)  
 
 ---
 
@@ -10,6 +10,17 @@
 blendsetを元にシェイプキー値を一括で変更できます。  
 顔モデルのmenuファイルから表情設定（blendset）を取り込んで、シェイプキーへ反映する機能です。  
 
+### ◇利用手順イメージ
+  - **blendsetの取り込み～編集、出力**  
+    1. [menuからblendsetリストの取り込み](./BlendsetImporter#-menu%E3%81%8B%E3%82%89blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E5%8F%96%E3%82%8A%E8%BE%BC%E3%81%BF)  
+    2. [blendsetの選択⇒反映](./BlendsetImporter#-blendset%E3%81%AE%E9%81%B8%E6%8A%9E%E5%8F%8D%E6%98%A0)  
+    3. [シェイプキー値の変更からblendsetの上書き](./BlendsetImporter#-%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%8B%E3%82%89blendset%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D)  
+    4. [blendsetリストをクリップボードへコピーし、menuへ](./BlendsetImporter#-blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%82%92%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%B8%E3%82%B3%E3%83%94%E3%83%BC%E3%81%97menu%E3%81%B8)  
+
+  - **シェイプキー値の簡易変更**  
+    - [クリップボードからシェイプキー値を設定](./BlendsetImporter#-%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%8B%E3%82%89%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A)
+
+---
 
 #### ○ 画面説明  
  本機能は、MESHオブジェクトの「データ」タブで利用可能できます。
@@ -25,15 +36,6 @@ blendsetを元にシェイプキー値を一括で変更できます。
 | 値貼付け      | クリップボードから現在のシェイプキー値 を上書き<br> ※指定されていないシェイプキー値は0にリセット |
 | 反映          | 選択されたblendsetをシェイプキー値へ反映<br> ※データはカスタムプロパティから参照 |
 | 上書き        | 現在のシェイプキー値をカスタムプロパティのblendsetへ上書き |
-
-### ◇利用手順イメージ
- 1. [menuからblendsetリストの取り込み](./BlendsetImporter#-menu%E3%81%8B%E3%82%89blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E5%8F%96%E3%82%8A%E8%BE%BC%E3%81%BF)  
- 2. [blendsetの選択⇒反映](./BlendsetImporter#-blendset%E3%81%AE%E9%81%B8%E6%8A%9E%E5%8F%8D%E6%98%A0)  
- 3. [シェイプキー値の変更からblendsetの上書き](./BlendsetImporter#-%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%8B%E3%82%89blendset%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D)  
- 4. [blendsetリストをクリップボードへコピーし、menuへ](./BlendsetImporter#-blendset%E3%83%AA%E3%82%B9%E3%83%88%E3%82%92%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%B8%E3%82%B3%E3%83%94%E3%83%BC%E3%81%97menu%E3%81%B8)  
-
-
- * [クリップボードからシェイプキー値を設定](./BlendsetImporter#-%E3%82%AF%E3%83%AA%E3%83%83%E3%83%97%E3%83%9C%E3%83%BC%E3%83%89%E3%81%8B%E3%82%89%E3%82%B7%E3%82%A7%E3%82%A4%E3%83%97%E3%82%AD%E3%83%BC%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A)
 
 ---
 ### □ menuからblendsetリストの取り込み  
@@ -116,10 +118,10 @@ blendsetリストを更新した後、「一括コピー」によりクリップ
 	42
 ~~~
 
-* 抽出されるシェイプキーは値が0以外のもののみです。
-* 逆に貼付け時に、テキストに含まれないシェイプキーの値は0にリセットされます。
+- 抽出されるシェイプキーは値が0以外のもののみです。
+- 逆に貼付け時に、テキストに含まれないシェイプキーの値は0にリセットされます。
 
 
 
 ## ■ 制限事項・留意点
-* T.B.D.
+- T.B.D.

@@ -7,6 +7,7 @@
    * 選択ボーンのみ
    * 全ボーン
 
+<br>
 ## ◇ Armatureオブジェクトへの取り込みの場合  
  - **設定先：** Armatureオブジェクトの データ->カスタムプロパティ
  - **参照元：** 選択されたArmatureのボーン
@@ -49,7 +50,7 @@
 <br><br>
 ## ■ 推奨
 ## ○ modelインポート
-* ボーンの変更を行うモデルは、 [CM3D2 Converter](https://github.com/CM3Duser/Blender-CM3D2-Converter)のインポート時に
+* ボーンの変更を行うモデルは、 [CM3D2 Converter][]のインポート時に
  「不要なボーンを削除」オプションは **オフ** を推奨  
  ∵ skirtなど、頂点グループに割り当てられていないがBoneDataに設定されているボーンを残すことができます。  
    また、**オフ** にすることでインポート時にnubボーンも削除されずに残すことができます。
@@ -59,14 +60,19 @@
 * **BoneData取り込み機能**  
   * ボーン名 （その１）  
     ボーン名は、BlenderではなくCM3D2向けの命名規則になっている事が前提です。   
-    このため、BoneDataを取り込む際には、[CM3D2 Converter](https://github.com/CM3Duser/Blender-CM3D2-Converter)のボーン名変換機能を使って、  
+    このため、BoneDataを取り込む際には、[CM3D2 Converter][]のボーン名変換機能を使って、  
     「Blender→CM3D2」の変換を行っておいてください。
 
   * ボーン名 （その２）  
     末尾にnubがつくボーンは末端ノードとして判定してしまうため、注意してください。
 
   * BoneDataの誤差について  
-    pythonのfloat型は本来、倍精度程度の有効桁数を持っていますが、  
+   pythonのfloat型は本来、倍精度程度の有効桁数を持っていますが、  
    Blenderで使用されているmathutilsなどは内部的にCのfloat型にマッピングされているため、  
    有効数字が6桁程度になっています。  
    この影響で、BoneDataへ取り込む値に誤差が生じています。
+
+　* 四元数の符号が反転することがあります。オイラー角は同一です。  
+
+
+[CM3D2 Converter]:https://github.com/CM3Duser/Blender-CM3D2-Converter

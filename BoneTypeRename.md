@@ -10,7 +10,7 @@
     Mesh上のデータ -> 頂点グループ  
     Mesh上のオブジェクト -> カスタムプロパティ  
 
-![説明画面1](http://i.imgur.com/I0DOvw8.png)  
+![main](images/btype_main.png "説明画面")  
 「ボーンタイプ変更」の三角ボタンを押下することで、揺れボーンリストの表示オンオフを制御できます。    
 （デフォルトでは表示オフ）  
 
@@ -26,17 +26,18 @@
 
 ### **ボーンタイプ**
 
-| タイプ            | 簡略表記   |
-|:-----------------|:----------|
-| yure_soft        | soft      |
-| yure_hard        | hard      |
-| yure_skirt       | skirt     |
-| yure_skirt_h     | skirt_h   |
-| yure_hair        | hard      |
-| yure_hair_h50    | hair_h50  |
-| yure_hair_h      | hair_h    |
+| タイプ           | 簡略表記  | 参考値1 |参考値2
+|:-----------------|:----------|:--------|:-------
+| yure_soft        | soft      | 0.05    | 0.5
+| yure_hard        | hard      | 0.1     | 1
+| yure_skirt       | skirt     | 0.5     | 0.9
+| yure_skirt_h     | skirt_h   | 0.95    | 99999
+| yure_hair        | hard      | 0.05    | 0.3
+| yure_hair_h50    | hair_h50  | 0.1     | 1
+| yure_hair_h      | hair_h    | 0.5     | 3
 
-硬さはツールチップに参考値を少し表示。  
+
+参考値1,参考値2は揺れを計算する際に利用しているパラメータ値 (大きい方が硬い？)
 
 また、この機能はあくまで **ボーン名を変えるだけ** です。  
 各ボーンの関係が適切であるかなどは考慮していません。  

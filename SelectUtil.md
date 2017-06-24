@@ -3,16 +3,16 @@
 これは、３Ｄビューでメッシュの頂点選択を支援する機能です(編集モード)。  
 ツールシェルフの「ツール」にある「SelectUtil」パネルから操作します（以下、画面例）
 
-<img src="http://i.imgur.com/P46z2qF.png" width="400">
+<img src="images/selutl_panel_mesh.png" width="400">
 
 ### ○オプション  
 
 | オプション   | 説明                               |
 |:-------------|:-----------------------------------|
 | **包含**     | +:追加選択モード、<br>-:選択解除モード |
-| **座標軸**   | 比較軸(x,y,z)                        |
-| **基準点B**  | 比較座標の基準点                      |
-| **マージン** | 基準点Bからのマージン                 |
+| **座標軸**   | 比較軸(x,y,z)                      |
+| **基準点B**  | 比較座標の基準点                   |
+| **マージン** | 基準点Bからのマージン              |
 
 ※ 比較座標はローカル座標の値です
 
@@ -20,10 +20,10 @@
 ### ○操作  
 
 範囲選択操作は以下の範囲に対応します。  
-<img src="http://i.imgur.com/g0I9ihB.png" width="200">  
+<img src="images/selutl_range.png" width="200">  
 
 (操作イメージ1：メッシュ編集モード)  
-<img src="http://i.imgur.com/ArTA0X2.gif" width="600">　　
+<img src="images/selutl_sample_mesh.gif" width="600">  
 
 | 操作               | 説明                  |
 |:-------------------|:----------------------|
@@ -40,7 +40,7 @@
 これは、３Ｄビューでボーンの選択を支援する機能です(編集モード)。  
 ツールシェルフの「ツール」にある「SelectUtil」パネルから操作します（以下、画面例）
 
-<img src="http://i.imgur.com/ube6x8Q.png?2" width="400">  
+<img src="images/selutl_panel_bone.png" width="400">  
 
 ### ○オプション  
 
@@ -65,4 +65,4 @@
 | **大文字小文字の区別無し** | 指定されたキーについて大文字小文字の区別を指定 |
 
 (操作イメージ2: ボーン編集モード)  
-<img src="http://i.imgur.com/r0HbAUA.gif" width="600">　　
+<img src="images/selutl_sample_bone.gif" width="600">  
